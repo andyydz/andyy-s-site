@@ -24,6 +24,7 @@ export type Database = {
           name: string
           sender_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -50,6 +51,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -70,6 +72,7 @@ export type Database = {
           referrer_host: string | null
           visitor_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -93,6 +96,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

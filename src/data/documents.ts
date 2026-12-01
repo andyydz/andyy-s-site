@@ -1,6 +1,5 @@
-// Registry of viewable documents (certificates, letters).
-// Files live in public/documents/ — served statically, so the viewer and the
-// download button always reference the exact same PDF.
+// Registry of viewable portfolio PDFs; viewer and download actions share each
+// document's exact source file.
 import resumeAsset from "@/assets/andrew-vinston-dsouza-resume.pdf.asset.json";
 
 export type PortfolioDocument = {

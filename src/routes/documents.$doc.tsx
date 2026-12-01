@@ -70,16 +70,16 @@ function DocumentViewer() {
       </header>
 
       <main className="flex-1 px-3 py-4 sm:px-6">
-        <div className="mx-auto hidden h-[calc(100dvh-11rem)] max-w-5xl border border-border bg-card shadow-terminal animate-fade-in sm:block">
+        <div className="mx-auto hidden h-[calc(100dvh-11rem)] max-w-5xl border border-border bg-card shadow-terminal animate-fade-in lg:block">
           <iframe src={doc.file} title={doc.title} className="h-full w-full" />
         </div>
-        <aside className="mx-auto max-w-5xl border border-border bg-card px-4 py-5 sm:hidden">
+        <aside className="mx-auto max-w-5xl border border-border bg-card px-4 py-5 lg:hidden">
           <p className="font-mono text-xs text-accent">PDF PREVIEW</p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Embedded PDF preview is not available on this screen. Open the PDF in your browser or download it using the controls above.
           </p>
         </aside>
-        <aside className="mx-auto mt-3 max-w-5xl border border-border bg-card px-4 py-4 sm:px-5">
+        <aside className="mx-auto mt-3 hidden max-w-5xl border border-border bg-card px-4 py-4 lg:block lg:px-5">
           <p className="font-mono text-xs tracking-wide text-accent">HAVING TROUBLE VIEWING THIS DOCUMENT?</p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             If the PDF doesn&apos;t display correctly in your browser, you can open it in a new tab or

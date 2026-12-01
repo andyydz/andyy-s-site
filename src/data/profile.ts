@@ -7,7 +7,7 @@ export const profile = {
   handle: "andyydz",
   title: "SOC Analyst (L1) | Cybersecurity & Blue Team",
   subtitle:
-    "Entry-level candidate with foundational lab practice in security monitoring, alert analysis, Linux and networking, Wazuh detection validation, Python alert parsing, and evidence documentation.",
+    "Foundational lab practice: security monitoring, alert analysis, Linux and networking, Wazuh detection validation and File Integrity Monitoring, Python alert parsing, investigation practice, and continued SIEM / blue-team learning.",
   email: "andyydz57@gmail.com",
   links: {
     github: "https://github.com/andyydz",

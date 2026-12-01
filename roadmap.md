@@ -34,12 +34,12 @@
 
 ## Final controlled refinement (Nov 6, 2026 brief)
 
-- [ ] Confirmed repository authorization with user; inspect all source files, public README destinations, and uploaded resume/logo
-- [ ] Update entry-level SOC L1 positioning and factual About summary
-- [ ] Fix skill group text contrast in hover/focus/active states; unify comparable card and touch feedback
-- [ ] Promote five main projects, link Sentinel to its real documentation, and place two supporting projects behind a toggle
-- [ ] Add the uploaded resume to the existing document viewer; route all resume links there
-- [ ] Use the uploaded cat logo in navigation and refresh favicon
-- [ ] Make mobile document view a clear PDF fallback instead of a blank embedded frame
-- [ ] Verify project links, document routes, UI interactions, responsive widths, typecheck/build/lint; report only checks run
+- [x] Confirmed repository authorization with user; inspect all source files, public README destinations, and uploaded resume/logo
+- [x] Update entry-level SOC L1 positioning and factual About summary
+- [x] Fix skill group text contrast in hover/focus/active states; unify comparable card and touch feedback
+- [x] Promote five main projects, link Sentinel to its real documentation, and place two supporting projects behind a toggle
+- [x] Add the uploaded resume to the existing document viewer; route all resume links there
+- [x] Use the uploaded cat logo in navigation and refresh favicon
+- [x] Make mobile document view a clear PDF fallback instead of a blank embedded frame
+- [x] Verify project links, document routes, UI interactions, responsive widths, typecheck/build/lint; report only checks run
 - [ ] Publish/deploy — waiting on explicit user approval

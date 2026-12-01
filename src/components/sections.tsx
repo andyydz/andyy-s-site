@@ -236,7 +236,7 @@ export function Skills() {
                 {group.items.map((item, i) => (
                   <li
                     key={item}
-                    className="animate-fade-in border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground transition-colors duration-150 hover:border-border-strong hover:text-primary focus-visible:border-border-strong focus-visible:text-primary active:text-primary"
+                    className="animate-fade-in border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground"
                     style={{
                       animationDelay: `${i * 60}ms`,
                       animationFillMode: "backwards",
@@ -324,12 +324,11 @@ export function Projects() {
         ))}
       </div>
 
-      {showAdditional && <div id="additional-projects" className="mt-5 grid gap-4 md:grid-cols-2">
+      <div id="additional-projects" hidden={!showAdditional} className="mt-5 grid gap-4 md:grid-cols-2">
         {profile.projects.map((p, i) => (
           <article
             key={p.name}
-            className="panel reveal flex flex-col p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:p-6"
-            style={delay(i)}
+            className="panel flex flex-col p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:p-6"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <h3 className="min-w-0 font-mono text-sm text-primary">{p.name}</h3>
@@ -347,7 +346,7 @@ export function Projects() {
             </ul>
           </article>
         ))}
-      </div>}
+      </div>
       <Button
         type="button"
         variant="outline"
@@ -398,7 +397,7 @@ export function Certifications() {
         <p className="font-mono text-[10px] text-accent">CREDLY / VERIFIED DIGITAL BADGES</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {profile.credly.badges.map((b) => (
-            <li key={b} className="border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-[10px] text-foreground transition-colors duration-200 hover:border-border-strong">
+            <li key={b} className="border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-[10px] text-foreground">
               {b}
             </li>
           ))}
@@ -424,7 +423,7 @@ export function Recommendation() {
   const letter = profile.recommendationLetter;
   return (
     <Section id="recommendation" heading="cat recommendation.pdf">
-        className="panel reveal flex flex-col gap-4 p-5 shadow-terminal transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      <article className="panel reveal flex flex-col gap-4 p-5 shadow-terminal transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="min-w-0">
           <p className="font-mono text-[10px] text-accent">LETTER OF RECOMMENDATION · PDF</p>
           <h3 className="mt-2 font-mono text-base text-primary">Recommendation for Andrew Vinston D&apos;Souza</h3>

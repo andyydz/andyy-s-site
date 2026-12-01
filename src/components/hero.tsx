@@ -51,7 +51,7 @@ export function Hero() {
           </div>
           <img
             src={headshot}
-            alt={`${profile.name}, aspiring SOC analyst`}
+            alt={`${profile.name}, SOC Analyst (L1) candidate`}
             width={926}
             height={1014}
             loading="eager"

@@ -79,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Andrew D'Souza — Aspiring SOC Analyst" },
+      { title: "Andrew D'Souza — SOC Analyst (L1) Candidate" },
       {
         name: "description",
         content:
-          "Portfolio of Andrew Vinston D'Souza, aspiring SOC Analyst focused on threat detection and incident response.",
+          "Entry-level SOC Analyst (L1) portfolio of Andrew Vinston D'Souza, featuring foundational blue-team learning, security monitoring practice, and controlled Wazuh lab work.",
       },
       { name: "author", content: "Andrew Vinston D'Souza" },
       { property: "og:type", content: "website" },
