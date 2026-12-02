@@ -25,16 +25,17 @@ export const profile = {
   ] as Array<{ label: string; display?: string; value?: number; suffix?: string; note?: string }>,
   statsUpdated: "November 2, 2026",
 
-  // Fallback log lines; live GitHub events are prepended when available.
-  // Keep this short — recent, real events only. Skills live in the Skills section.
+  // Looping progress log — milestone descriptions only (no invented hashes,
+  // dates, test runs or current streak counts).
   logLines: [
-    "[LOG] Completed: Greenholt v2 — phishing investigation",
-    "[LOG] Pushed 3 commits to SOC-Portfolio",
-    "[LOG] Earned: Cyber Security 101 Certificate (TryHackMe)",
-    "[LOG] TryHackMe SOC Level 1 path — in progress",
-    "[LOG] 78-day highest streak on TryHackMe",
+    "[LOG] SENTINEL SOC Lab — documentation, FIM validation and detection engineering updates",
+    "[LOG] Python SOC Automation Engine — schema v1.2 and triage improvements",
+    "[LOG] SOC Portfolio — visual and interaction refinements",
+    "[LOG] TryHackMe — continued learning progress · 78-day highest streak",
+    "[LOG] Google Cybersecurity Professional Certificate — COMPLETED",
+    "[LOG] Cisco Network Defense — COMPLETED",
+    "[LOG] Continued SOC Level 1 learning and lab validation",
   ],
-
 
   notableRooms: [
     "Nmap",
@@ -57,46 +58,61 @@ export const profile = {
       name: "Security & Networking Foundations",
       items: [
         "Threat Detection",
-        "Incident Response",
+        "Incident Response & Triage",
+        "File Integrity Monitoring (FIM)",
+        "Log Analysis & Normalization",
+        "MITRE ATT&CK Mapping",
         "Network Security",
         "Networking Fundamentals",
         "Web Application Security",
-        "Risk Assessment",
-        "Governance & Regulation",
-        "Phishing Analysis",
-        "MITRE ATT&CK",
         "OWASP Top 10",
+        "Phishing Analysis",
         "Digital Forensics Fundamentals",
         "SIEM Concepts",
+        "Risk Assessment",
+        "Governance & Regulation",
       ],
     },
     {
-      name: "Tools — Labs & Exercises",
+      name: "Tools - Labs & Exercises",
       items: [
+        "Wazuh (SIEM / XDR)",
+        "Splunk",
+        "Elastic Stack",
         "Wireshark",
         "Nmap",
         "TCPDump",
-        "Splunk",
-        "Elastic Stack",
         "Snort",
-        "Wazuh",
+        "Burp Suite",
         "CyberChef",
         "Kali Linux",
-        "Burp Suite",
-        "Log Analysis",
+        "VirtualBox Lab (10.10.10.0/24)",
+        "Cisco Packet Tracer",
       ],
     },
     {
       name: "Programming & Technical Foundations",
-      items: ["Linux", "Java", "SQL", "Python (basics)", "Git", "GitHub", "HTML", "CSS", "Bootstrap", "Virtualization"],
+      items: [
+        "Python (CLI & pytest)",
+        "Linux (Ubuntu / Kali)",
+        "SQL / MariaDB",
+        "Java (JDBC)",
+        "Git",
+        "GitHub",
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "Virtualization",
+      ],
     },
     {
-      name: "Currently Learning",
+      name: "Active Focus & Completed Milestones",
       items: [
-        "TryHackMe SOC Level 1 path",
-        "Google Cybersecurity Certificate — Course 2",
-        "Wazuh detection engineering",
-        "Python security automation",
+        "Google Cybersecurity Certificate (Completed)",
+        "Cisco Network Defense (Completed)",
+        "TryHackMe SOC Level 1 Path",
+        "Detection Engineering & Sysmon Replay",
+        "Python SOC Automation & Triage",
       ],
     },
   ],
@@ -104,31 +120,66 @@ export const profile = {
   featuredProjects: [
     {
       name: "Sentinel SOC Lab",
-      repo: "https://github.com/andyydz/sentinel-soc-lab",
-      status: "In Progress",
+      repo: "https://github.com/andyydz/Sentinel-SOC-Lab",
+      status: "Ongoing Development / Validation",
       description:
-        "A controlled virtual SOC lab using Wazuh, an Ubuntu endpoint, Kali Linux, and an isolated VirtualBox network to practice and document detection engineering and investigation.",
+        "An evidence-driven virtual SOC lab built on Wazuh, an Ubuntu endpoint, Kali Linux and an isolated VirtualBox network, used to validate detection rules, investigate events and document limitations.",
       problem:
-        "A detection rule should be evaluated with controlled tests and evidence, while unresolved findings and project limitations remain explicit.",
+        "Detection rules should not be assumed to work. They need an evidence-driven security monitoring and detection engineering environment where rules can be validated against controlled activity, events can be investigated, and noise, scope exclusions and gaps can be documented.",
       approach:
-        "Established Wazuh manager-to-agent communication and configured real-time File Integrity Monitoring for /home on the Ubuntu endpoint. Documented controlled file-lifecycle tests, detection observations, and CASE-001 evidence.",
+        "An isolated VirtualBox lab network (10.10.10.0/24) with a Wazuh v4.14.8 manager, an Ubuntu endpoint (10.10.10.40) and Kali Linux (10.10.10.20). Investigation cases:",
+      approachPoints: [
+        "CASE-001 — File Integrity Monitoring: Wazuh FIM rules 100002–100004 for file modification, creation and deletion; Tracker3/Nautilus noise tuning; documented scope and exclusions.",
+        "CASE-002 — Windows Sysmon replay: rules 100100–100140; three benign svchost events suppressed at Level 0; 7/7 attack rules firing at Levels 8–14. Replay-based testing, not live Windows endpoint monitoring.",
+        "CASE-003 — SSH brute-force escalation: rules 100200 and 100201 for escalation detection, triaged with a Python CLI workflow.",
+        "CASE-004 — Mutation and evasion: Finding #24, an ordinal bypass of rule 100112, and /var/tmp/ staging outside the monitored scope; the detection gaps and their implications are documented.",
+      ],
       outcome:
-        "In one controlled lifecycle session on November 2, custom rules 100003 (creation), 100002 (modification), and 100004 (deletion) each appeared at Level 8. Earlier creation/deletion observations differ; the cause is unresolved. CASE-001 remains open, and these results do not establish comprehensive FIM coverage or repeatability.",
-      next: "Improve detection coverage, add repeatable validation, develop investigation cases, document response workflows, and measure effectiveness. Broader scenarios and purple-team validation remain future work.",
+        "CASE-001 through CASE-004 are closed investigations with documented evidence and findings, covering detection validation, noise tuning, investigation workflow and evidence-driven analysis, including the identified evasion and coverage limitations. The lab does not claim comprehensive endpoint coverage or automated containment.",
+      next: "Planned work:",
+      nextPoints: [
+        "v0.11 reconciliation.",
+        "Further regression testing.",
+        "Broader detection coverage.",
+        "Additional validation of detection exclusions and scope boundaries.",
+      ],
     },
     {
       name: "Python SOC Automation Engine",
       repo: "https://github.com/andyydz/python-soc-automation",
-      status: "In Development",
+      status: "Ongoing Development",
       description:
-        "A Python tool that processes exported Wazuh JSON alert files into structured, investigation-ready records; it has no live Wazuh manager or API integration.",
+        "A standalone Python 3.10+ CLI that turns exported Wazuh alerts into standardized, investigation-ready records and triage reports. File-based processing only; no live Wazuh connection.",
       problem:
-        "Exported Wazuh alerts can contain nested fields, inconsistent or missing data, and timestamps that need validation before downstream use.",
+        "Manually processing exported security alerts is slow and inconsistent: useful investigation details have to be extracted from nested alert data, and triage reports are hard to keep consistent from one alert or batch to the next.",
       approach:
-        "Implemented JSON ingestion, alert parsing and structural validation, UTC timestamp normalization, and investigation-record generation. Optional processing includes rule metadata, severity context, MITRE lookup, data-quality checks, and SHA-256 input-file integrity metadata.",
+        "A standalone Python 3.10+ CLI (entry point soc_automation.cli:main) with zero runtime dependencies that processes exported Wazuh alerts into a standardized output schema v1.2. Capabilities:",
+      approachPoints: [
+        "Single-file alert processing.",
+        "Batch triage.",
+        "JSON array support.",
+        "Individual JSON object support.",
+        "NDJSON support.",
+        "UTC timestamp normalization.",
+        "Optional SHA-256 verification.",
+        "Local rule and severity enrichment.",
+        "MITRE ATT&CK enrichment.",
+        "Seven custom Sysmon rule mappings.",
+        "FIM and Sysmon artifact extraction.",
+        "Markdown and JSON triage reports.",
+        "Structured investigation generation.",
+      ],
       outcome:
-        "The repository documents automated tests across parsing, validation, ingestion, normalization, enrichment, investigation generation, pipeline integration, and CLI behavior. The investigation record does not invent evidence, conclusions, or asset details.",
-      next: "Improve operational logging and error reporting, and develop case-status and evidence management. Any future SENTINEL integration remains unimplemented.",
+        "As documented in the repository, the test suite contains 16 test modules with 154 top-level pytest test functions. The tool provides consistent alert processing, structured investigation output, repeatable batch triage and evidence-oriented reporting.",
+      next: "Documented boundaries:",
+      nextPoints: [
+        "File-based processing only.",
+        "No live Wazuh API connection.",
+        "No real-time monitoring.",
+        "No autonomous containment.",
+        "No cross-event correlation engine.",
+        "A separate project from SENTINEL, with file-based compatibility rather than live integration.",
+      ],
     },
     {
       name: "Security Incident & Asset Tracker",
@@ -197,8 +248,14 @@ export const profile = {
     { name: "Cyber Security 101 — Learning Path", issuer: "TryHackMe", date: "Jul 2026", slug: "cyber-security-101" },
     { name: "Network Defense — Course Completion", issuer: "Cisco Networking Academy", date: "Nov 2026", slug: "network-defense" },
   ],
-  certsInProgress:
-    "Currently working on: Google Cybersecurity Certificate — Course 2, and TryHackMe's SOC Level 1 path",
+  // Status board shown under the credential cards. No invented badge URLs or credential IDs.
+  credentialStatus: [
+    { name: "Google Cybersecurity Professional Certificate", status: "Completed" },
+    { name: "Cisco Network Defense", status: "Completed" },
+    { name: "TryHackMe SOC Level 1", status: "In Progress" },
+    { name: "SENTINEL SOC Lab", status: "Ongoing Development / Validation" },
+    { name: "Python SOC Automation", status: "Ongoing Development" },
+  ],
 
   credly: {
     url: "https://www.credly.com/users/andyy-dz",

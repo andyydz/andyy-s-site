@@ -5,6 +5,7 @@ import { trackPageView } from "@/lib/track";
 import { SiteNav } from "@/components/site-nav";
 import { Hero } from "@/components/hero";
 import { MotionDebug } from "@/components/motion-debug";
+import { useCardSheen } from "@/hooks/use-card-sheen";
 import {
   About,
   Certifications,
@@ -88,6 +89,7 @@ const STORAGE_KEY = "andyydz.intro.played";
 
 function Index() {
   const [showIntro, setShowIntro] = useState(false);
+  useCardSheen();
 
   useEffect(() => {
     try {
