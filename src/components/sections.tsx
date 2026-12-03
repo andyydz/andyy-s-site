@@ -52,32 +52,36 @@ export function LogStrip() {
   const [expanded, setExpanded] = useState(false);
 
   const live = data?.events?.length
-    ? Array.from(new Set([...data.events, ...profile.logLines]))
+    ? Array.from(new Set([...profile.logLines, ...data.events]))
     : profile.logLines;
-  const lines = expanded ? live : live.slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-5">
       <div className="panel px-4 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
         <p className="mb-1 text-primary/70">$ tail -f /var/log/andyydz.log</p>
         {loading && <p className="text-muted-foreground">fetching activity…</p>}
-        {lines.map((l, i) => (
-          <p key={`${i}-${l}`}>
-            <span className="text-accent">{l.slice(0, 5)}</span>
-            {l.slice(5)}
-          </p>
-        ))}
+        <div className={`log-viewport ${expanded ? "is-expanded" : ""}`} aria-label="Portfolio progress milestones">
+          <div className="log-track">
+            {live.map((l) => (
+              <p key={l} className="min-h-6 py-0.5">
+                <span className="text-accent">{l.slice(0, 5)}</span>
+                <span className="break-words">{l.slice(5)}</span>
+              </p>
+            ))}
+          </div>
+        </div>
       </div>
       {live.length > 3 && (
-        <button
+        <Button
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className="mt-3 inline-flex items-center gap-2 border border-border px-4 py-2 font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:text-foreground active:translate-y-px"
+          variant="outline"
+          className="mt-3 h-11 rounded-sm border-border bg-transparent px-4 font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
         >
           <span>{expanded ? "> collapse" : "> read more"}</span>
           <span className="text-muted-foreground">{expanded ? "−" : "+"}</span>
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -111,7 +115,7 @@ function StatCard({ stat, run, index }: { stat: (typeof profile.stats)[number]; 
   const value = useCountUp(stat.value ?? 0, run);
   return (
     <div
-      className="panel stat-card reveal px-4 py-5 transition-[transform,border-color] duration-150 ease-out hover:-translate-y-0.5 hover:border-border-strong"
+      className="panel stat-card flashcard sheen reveal px-4 py-5"
       style={delay(index)}
     >
       <p className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-muted-foreground"><span>TRYHACKME / {stat.label}</span><span className="status-dot" aria-hidden="true" /></p>
@@ -217,7 +221,7 @@ export function Skills() {
     <Section id="skills" heading="ls skills/">
       <div className="space-y-3">
         {profile.skillGroups.map((group, gi) => (
-          <div key={group.name} className="panel reveal overflow-hidden" style={delay(gi)}>
+              <div key={group.name} className="panel reveal overflow-hidden" style={delay(gi)}>
             <Button
               type="button"
               variant="ghost"
@@ -236,7 +240,7 @@ export function Skills() {
                 {group.items.map((item, i) => (
                   <li
                     key={item}
-                    className="animate-fade-in border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground"
+                    className="chip animate-fade-in px-3 py-1.5 font-mono text-[11px] text-foreground"
                     style={{
                       animationDelay: `${i * 60}ms`,
                       animationFillMode: "backwards",
@@ -272,9 +276,7 @@ function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featu
   // desktop (sm+) always shows them expanded.
   const [open, setOpen] = useState(false);
   return (
-    <article
-      className="panel case-file reveal overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px"
-    >
+    <article className="panel case-file flashcard sheen reveal overflow-hidden">
       <header className="grid items-start gap-4 border-b border-border bg-secondary/40 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-6">
         <div className="min-w-0">
           <p className="font-mono text-[10px] text-accent">
@@ -307,6 +309,16 @@ function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featu
           <div key={k} className="bg-card px-5 py-5 sm:px-6">
             <dt className="font-mono text-[11px] uppercase text-accent">0{i + 1} / {k}</dt>
             <dd className="mt-2 text-sm leading-6 text-muted-foreground">{v}</dd>
+            {k === "approach" && "approachPoints" in f && (
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground marker:text-accent">
+                {f.approachPoints.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
+            {k === "what's next" && "nextPoints" in f && (
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground marker:text-accent">
+                {f.nextPoints.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
           </div>
         ))}
       </dl>
@@ -328,7 +340,7 @@ export function Projects() {
         {profile.projects.map((p, i) => (
           <article
             key={p.name}
-            className="panel flex flex-col p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:p-6"
+            className="panel flashcard sheen flex flex-col p-5 sm:p-6"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <h3 className="min-w-0 font-mono text-sm text-primary">{p.name}</h3>
@@ -371,7 +383,7 @@ export function Certifications() {
         {profile.certifications.map((c, i) => (
           <article
             key={c.slug}
-            className="panel reveal flex flex-col p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px"
+            className="panel flashcard sheen reveal flex flex-col p-5"
             style={delay(i)}
           >
             <p className="font-mono text-[10px] text-accent">CREDENTIAL {String(i + 1).padStart(2, "0")} · VERIFIED</p>
@@ -390,10 +402,18 @@ export function Certifications() {
           </article>
         ))}
       </div>
-      <p className="reveal mt-4 border-l-2 border-accent bg-secondary/30 px-4 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
-        <span className="text-accent">IN PROGRESS /</span> {profile.certsInProgress}
-      </p>
-      <div className="panel reveal mt-4 p-5 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-terminal sm:p-6">
+      <div className="panel reveal mt-4 p-5 sm:p-6">
+        <p className="font-mono text-[10px] text-accent">CREDENTIAL & PROJECT STATUS</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {profile.credentialStatus.map((item) => (
+            <li key={item.name} className="flex min-w-0 flex-col gap-1 border-b border-border/60 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <span className="text-sm text-foreground">{item.name}</span>
+              <span className="font-mono text-[10px] text-accent">{item.status.toUpperCase()}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="panel flashcard sheen reveal mt-4 p-5 sm:p-6">
         <p className="font-mono text-[10px] text-accent">CREDLY / VERIFIED DIGITAL BADGES</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {profile.credly.badges.map((b) => (
@@ -423,7 +443,7 @@ export function Recommendation() {
   const letter = profile.recommendationLetter;
   return (
     <Section id="recommendation" heading="cat recommendation.pdf">
-      <article className="panel reveal flex flex-col gap-4 p-5 shadow-terminal transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <article className="panel flashcard sheen reveal flex flex-col gap-4 p-5 shadow-terminal sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="min-w-0">
           <p className="font-mono text-[10px] text-accent">LETTER OF RECOMMENDATION · PDF</p>
           <h3 className="mt-2 font-mono text-base text-primary">Recommendation for Andrew Vinston D&apos;Souza</h3>
@@ -452,7 +472,7 @@ function TimelineList({ items }: { items: typeof profile.experience }) {
   return (
     <div className="space-y-4">
       {items.map((e, i) => (
-        <article key={e.role} className="timeline-entry panel reveal p-5 pl-10 shadow-terminal sm:p-6 sm:pl-11" style={delay(i)}>
+        <article key={e.role} className="timeline-entry panel flashcard sheen reveal p-5 pl-10 shadow-terminal sm:p-6 sm:pl-11" style={delay(i)}>
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
             <div className="min-w-0"><h3 className="font-mono text-base text-primary">{e.role}</h3><p className="mt-1 font-mono text-[11px] text-muted-foreground">{e.org}</p></div>
             <p className="font-mono text-[11px] text-accent sm:text-right">{e.period}</p>
@@ -508,7 +528,7 @@ function TestimonialCard({ testimonial: t, index }: { testimonial: (typeof profi
   return (
     <blockquote
       key={index}
-      className="panel reveal p-5 shadow-terminal transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-terminal active:translate-y-px sm:p-6"
+      className="panel flashcard sheen reveal p-5 shadow-terminal sm:p-6"
     >
       <p className="font-mono text-xs text-primary">RECOMMENDATION / VERIFIED ATTRIBUTION</p>
       <p className={`mt-5 text-base leading-8 text-foreground italic sm:text-lg ${expanded ? "" : "line-clamp-5 sm:line-clamp-none"}`}>

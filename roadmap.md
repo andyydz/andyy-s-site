@@ -43,3 +43,14 @@
 - [x] Make mobile document view a clear PDF fallback instead of a blank embedded frame
 - [x] Verify project links, document routes, UI interactions, responsive widths, typecheck/build/lint; report only checks run
 - [ ] Publish/deploy — waiting on explicit user approval
+
+
+## Master portfolio refinement (Dec 2, 2026 brief)
+
+- [ ] Apply the requested obsidian/forest/emerald palette, restrained gold, translucent cards, subtle card hover and cursor sheen
+- [ ] Refine SOC simulation node treatment, background, floating and labeled simulated telemetry only
+- [ ] Convert the progress strip into a slow, readable, reduced-motion-aware loop with read-more/collapse
+- [ ] Update only Sentinel and Python SOC Automation featured copy; preserve every other project
+- [ ] Update the four skill groups/chips and show the approved credential/project status board
+- [ ] Verify routes, controls, links, SOC pressure interaction, mobile/tablet/desktop, typecheck, lint and build; report any unavailable check as unverified
+- [ ] Leave publishing/deployment untouched

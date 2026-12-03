@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 - SOC visualization lives in its own component, labeled as simulation; uses SVG + CSS 3D, no WebGL deps — keeps bundle small and claims truthful.
 - Reuse the parameterized document viewer for resume and portfolio PDFs so viewing/downloading point to the same source file.
+
+- Delegate cursor-sheen tracking from one browser-safe hook and scope pointer coordinates to each nearest card, so decorative highlights stay lightweight and never intercept interaction.
