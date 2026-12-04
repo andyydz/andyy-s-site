@@ -52,7 +52,7 @@ export function LogStrip() {
   const [expanded, setExpanded] = useState(false);
 
   const live = data?.events?.length
-    ? Array.from(new Set([...profile.logLines, ...data.events]))
+    ? Array.from(new Set([...profile.logLines, ...data.events.slice(0, 1)]))
     : profile.logLines;
 
   return (
@@ -60,7 +60,12 @@ export function LogStrip() {
       <div className="panel px-4 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
         <p className="mb-1 text-primary/70">$ tail -f /var/log/andyydz.log</p>
         {loading && <p className="text-muted-foreground">fetching activity…</p>}
-        <div className={`log-viewport ${expanded ? "is-expanded" : ""}`} aria-label="Portfolio progress milestones">
+        <div
+          id="progress-log"
+          className={`log-viewport ${expanded ? "is-expanded" : ""}`}
+          role="region"
+          aria-label="Portfolio progress milestones"
+        >
           <div className="log-track">
             {live.map((l) => (
               <p key={l} className="min-h-6 py-0.5">
@@ -76,6 +81,7 @@ export function LogStrip() {
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
+          aria-controls="progress-log"
           variant="outline"
           className="mt-3 h-11 rounded-sm border-border bg-transparent px-4 font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
         >
@@ -111,14 +117,22 @@ function useCountUp(target: number, run: boolean) {
   return value;
 }
 
-function StatCard({ stat, run, index }: { stat: (typeof profile.stats)[number]; run: boolean; index: number }) {
+function StatCard({
+  stat,
+  run,
+  index,
+}: {
+  stat: (typeof profile.stats)[number];
+  run: boolean;
+  index: number;
+}) {
   const value = useCountUp(stat.value ?? 0, run);
   return (
-    <div
-      className="panel stat-card flashcard sheen reveal px-4 py-5"
-      style={delay(index)}
-    >
-      <p className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-muted-foreground"><span>TRYHACKME / {stat.label}</span><span className="status-dot" aria-hidden="true" /></p>
+    <div className="panel stat-card flashcard sheen reveal px-4 py-5" style={delay(index)}>
+      <p className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
+        <span>TRYHACKME / {stat.label}</span>
+        <span className="status-dot" aria-hidden="true" />
+      </p>
       <p className="mt-2 font-mono text-2xl text-primary sm:text-3xl">
         {stat.display ?? value.toLocaleString()}
         {!stat.display && (stat.suffix ?? "")}
@@ -152,7 +166,11 @@ export function StatsBar() {
   }, [ref]);
 
   return (
-    <section ref={ref} aria-label="Verified learning statistics" className="mx-auto max-w-6xl px-5 py-12">
+    <section
+      ref={ref}
+      aria-label="Verified learning statistics"
+      className="mx-auto max-w-6xl px-5 py-12"
+    >
       <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3">
         {profile.stats.map((s, i) => (
           <StatCard key={s.label} stat={s} run={run} index={i} />
@@ -161,7 +179,12 @@ export function StatsBar() {
 
       <p className="reveal mt-3 font-mono text-[10px] text-muted-foreground sm:text-[11px]">
         <span className="text-primary">stats last updated:</span> {profile.statsUpdated} ·{" "}
-        <a href={profile.links.tryhackme} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+        <a
+          href={profile.links.tryhackme}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-primary hover:underline"
+        >
           source: tryhackme.com/p/andyydz57
         </a>
       </p>
@@ -173,7 +196,8 @@ export function StatsBar() {
         {data && (
           <span>
             · public repos: <span className="text-accent">{data.repos}</span> · contributions (last
-            year): <span className="text-accent">{data.contributions?.toLocaleString() ?? "—"}</span>
+            year):{" "}
+            <span className="text-accent">{data.contributions?.toLocaleString() ?? "—"}</span>
           </span>
         )}
       </div>
@@ -197,7 +221,9 @@ export function About() {
         </div>
         <div className="px-4 py-5 sm:px-6 sm:py-6">
           <p className="font-mono text-xs text-primary">01 / PROFILE</p>
-          <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">{profile.about}</p>
+          <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+            {profile.about}
+          </p>
         </div>
       </div>
     </Section>
@@ -221,7 +247,7 @@ export function Skills() {
     <Section id="skills" heading="ls skills/">
       <div className="space-y-3">
         {profile.skillGroups.map((group, gi) => (
-              <div key={group.name} className="panel reveal overflow-hidden" style={delay(gi)}>
+          <div key={group.name} className="panel reveal overflow-hidden" style={delay(gi)}>
             <Button
               type="button"
               variant="ghost"
@@ -233,7 +259,10 @@ export function Skills() {
                 {String(gi + 1).padStart(2, "0")} / {group.name}{" "}
                 <span className="text-muted-foreground">[{group.items.length}]</span>
               </span>
-              <ChevronDown aria-hidden="true" className={`text-muted-foreground transition-transform duration-200 ${expanded.has(gi) ? "rotate-180" : ""}`} />
+              <ChevronDown
+                aria-hidden="true"
+                className={`text-muted-foreground transition-transform duration-200 ${expanded.has(gi) ? "rotate-180" : ""}`}
+              />
             </Button>
             {expanded.has(gi) && (
               <ul className="flex flex-wrap gap-2 border-t border-border bg-background/40 px-4 py-4">
@@ -255,23 +284,33 @@ export function Skills() {
           </div>
         ))}
       </div>
-       <Button
+      <Button
         type="button"
-         variant="outline"
-         onClick={() => setExpanded(allExpanded ? new Set() : new Set(profile.skillGroups.map((_, index) => index)))}
-         aria-expanded={allExpanded}
-         className="reveal mt-5 h-11 rounded-sm border-border bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
+        variant="outline"
+        onClick={() =>
+          setExpanded(
+            allExpanded ? new Set() : new Set(profile.skillGroups.map((_, index) => index)),
+          )
+        }
+        aria-expanded={allExpanded}
+        className="reveal mt-5 h-11 rounded-sm border-border bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
       >
-         <span>{allExpanded ? "> collapse all" : "> expand all"}</span>
-         <ChevronDown aria-hidden="true" className={allExpanded ? "rotate-180" : ""} />
-       </Button>
+        <span>{allExpanded ? "> collapse all" : "> expand all"}</span>
+        <ChevronDown aria-hidden="true" className={allExpanded ? "rotate-180" : ""} />
+      </Button>
     </Section>
   );
 }
 
 /* ---------- projects ---------- */
 
-function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featuredProjects)[number]; projectIndex: number }) {
+function CaseFile({
+  project: f,
+  projectIndex,
+}: {
+  project: (typeof profile.featuredProjects)[number];
+  projectIndex: number;
+}) {
   // On mobile the four-part details start collapsed and expand on tap;
   // desktop (sm+) always shows them expanded.
   const [open, setOpen] = useState(false);
@@ -283,11 +322,23 @@ function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featu
             CASE FILE {String(projectIndex + 1).padStart(2, "0")} ·{" "}
             {f.status ? f.status.toUpperCase() : "FEATURED"}
           </p>
-          <h3 className="mt-2 font-mono text-base leading-snug text-primary sm:text-lg">{f.name}</h3>
-          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">{f.description}</p>
+          <h3 className="mt-2 font-mono text-base leading-snug text-primary sm:text-lg">
+            {f.name}
+          </h3>
+          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            {f.description}
+          </p>
         </div>
-        <Button asChild variant="outline" size="sm" className="h-11 shrink-0 justify-self-start rounded-sm border-border bg-background font-mono text-[10px] text-muted-foreground hover:text-primary active:translate-y-px sm:justify-self-auto">
-          <a href={f.repo} target="_blank" rel="noreferrer noopener">Repository<ExternalLink aria-hidden="true" /></a>
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="h-11 shrink-0 justify-self-start rounded-sm border-border bg-background font-mono text-[10px] text-muted-foreground hover:text-primary active:translate-y-px sm:justify-self-auto"
+        >
+          <a href={f.repo} target="_blank" rel="noreferrer noopener">
+            Repository
+            <ExternalLink aria-hidden="true" />
+          </a>
         </Button>
       </header>
       <button
@@ -297,7 +348,10 @@ function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featu
         className="flex min-h-11 w-full items-center justify-between px-5 py-2.5 font-mono text-[11px] tracking-wide text-primary transition-colors duration-200 hover:bg-secondary/60 active:bg-secondary sm:hidden"
       >
         <span>{open ? "> close case file" : "> open case file"}</span>
-        <ChevronDown aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          aria-hidden="true"
+          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
       <dl className={`grid gap-px bg-border sm:grid-cols-2 ${open ? "grid" : "hidden sm:grid"}`}>
         {[
@@ -307,16 +361,22 @@ function CaseFile({ project: f, projectIndex }: { project: (typeof profile.featu
           ["what's next", f.next],
         ].map(([k, v], i) => (
           <div key={k} className="bg-card px-5 py-5 sm:px-6">
-            <dt className="font-mono text-[11px] uppercase text-accent">0{i + 1} / {k}</dt>
+            <dt className="font-mono text-[11px] uppercase text-accent">
+              0{i + 1} / {k}
+            </dt>
             <dd className="mt-2 text-sm leading-6 text-muted-foreground">{v}</dd>
             {k === "approach" && "approachPoints" in f && (
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground marker:text-accent">
-                {f.approachPoints.map((point) => <li key={point}>{point}</li>)}
+                {f.approachPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
               </ul>
             )}
             {k === "what's next" && "nextPoints" in f && (
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground marker:text-accent">
-                {f.nextPoints.map((point) => <li key={point}>{point}</li>)}
+                {f.nextPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
               </ul>
             )}
           </div>
@@ -336,22 +396,34 @@ export function Projects() {
         ))}
       </div>
 
-      <div id="additional-projects" hidden={!showAdditional} className="mt-5 grid gap-4 md:grid-cols-2">
+      <div
+        id="additional-projects"
+        hidden={!showAdditional}
+        className="mt-5 grid gap-4 md:grid-cols-2"
+      >
         {profile.projects.map((p, i) => (
-          <article
-            key={p.name}
-            className="panel flashcard sheen flex flex-col p-5 sm:p-6"
-          >
+          <article key={p.name} className="panel flashcard sheen flex flex-col p-5 sm:p-6">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <h3 className="min-w-0 font-mono text-sm text-primary">{p.name}</h3>
-              <a href={p.repo} target="_blank" rel="noreferrer noopener" aria-label={`Open ${p.name} repository`} className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-primary"><ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+              <a
+                href={p.repo}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Open ${p.name} repository`}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors duration-150 hover:border-border-strong hover:text-primary"
+              >
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
               {p.description}
             </p>
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {p.tags.map((t) => (
-                <li key={t} className="border border-border bg-secondary/40 px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
+                <li
+                  key={t}
+                  className="border border-border bg-secondary/40 px-2.5 py-1 font-mono text-[10px] text-muted-foreground"
+                >
                   {t}
                 </li>
               ))}
@@ -368,7 +440,10 @@ export function Projects() {
         className="mt-5 h-11 rounded-sm border-border bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-primary active:translate-y-px"
       >
         <span>{showAdditional ? "> show fewer projects" : "> view more projects"}</span>
-        <ChevronDown aria-hidden="true" className={`transition-transform duration-200 ${showAdditional ? "rotate-180" : ""}`} />
+        <ChevronDown
+          aria-hidden="true"
+          className={`transition-transform duration-200 ${showAdditional ? "rotate-180" : ""}`}
+        />
       </Button>
     </Section>
   );
@@ -386,9 +461,13 @@ export function Certifications() {
             className="panel flashcard sheen reveal flex flex-col p-5"
             style={delay(i)}
           >
-            <p className="font-mono text-[10px] text-accent">CREDENTIAL {String(i + 1).padStart(2, "0")} · VERIFIED</p>
+            <p className="font-mono text-[10px] text-accent">
+              CREDENTIAL {String(i + 1).padStart(2, "0")} · VERIFIED
+            </p>
             <h3 className="mt-2 font-mono text-sm leading-snug text-primary">{c.name}</h3>
-            <p className="mt-1 font-mono text-[11px] text-muted-foreground">{c.issuer} · {c.date}</p>
+            <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+              {c.issuer} · {c.date}
+            </p>
             <Button
               asChild
               variant="outline"
@@ -396,7 +475,8 @@ export function Certifications() {
               className="mt-4 h-11 w-fit rounded-sm border-border bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
             >
               <Link to="/documents/$doc" params={{ doc: c.slug }}>
-                view document<ExternalLink aria-hidden="true" />
+                view document
+                <ExternalLink aria-hidden="true" />
               </Link>
             </Button>
           </article>
@@ -406,7 +486,10 @@ export function Certifications() {
         <p className="font-mono text-[10px] text-accent">CREDENTIAL & PROJECT STATUS</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {profile.credentialStatus.map((item) => (
-            <li key={item.name} className="flex min-w-0 flex-col gap-1 border-b border-border/60 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <li
+              key={item.name}
+              className="flex min-w-0 flex-col gap-1 border-b border-border/60 py-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+            >
               <span className="text-sm text-foreground">{item.name}</span>
               <span className="font-mono text-[10px] text-accent">{item.status.toUpperCase()}</span>
             </li>
@@ -417,7 +500,10 @@ export function Certifications() {
         <p className="font-mono text-[10px] text-accent">CREDLY / VERIFIED DIGITAL BADGES</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {profile.credly.badges.map((b) => (
-            <li key={b} className="border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-[10px] text-foreground">
+            <li
+              key={b}
+              className="border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-[10px] text-foreground"
+            >
               {b}
             </li>
           ))}
@@ -429,7 +515,8 @@ export function Certifications() {
           className="mt-4 h-11 w-fit rounded-sm border-border bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-foreground active:translate-y-px"
         >
           <a href={profile.credly.url} target="_blank" rel="noopener noreferrer">
-            View All Credly Badges<ExternalLink aria-hidden="true" />
+            View All Credly Badges
+            <ExternalLink aria-hidden="true" />
           </a>
         </Button>
       </div>
@@ -446,9 +533,12 @@ export function Recommendation() {
       <article className="panel flashcard sheen reveal flex flex-col gap-4 p-5 shadow-terminal sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="min-w-0">
           <p className="font-mono text-[10px] text-accent">LETTER OF RECOMMENDATION · PDF</p>
-          <h3 className="mt-2 font-mono text-base text-primary">Recommendation for Andrew Vinston D&apos;Souza</h3>
+          <h3 className="mt-2 font-mono text-base text-primary">
+            Recommendation for Andrew Vinston D&apos;Souza
+          </h3>
           <p className="mt-1 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            Authored by <span className="text-foreground">{letter.author}</span> — {letter.role}, {letter.org}
+            Authored by <span className="text-foreground">{letter.author}</span> — {letter.role},{" "}
+            {letter.org}
           </p>
         </div>
         <Button
@@ -458,7 +548,8 @@ export function Recommendation() {
           className="h-11 shrink-0 rounded-sm border-border-strong bg-transparent font-mono text-xs text-primary transition-colors duration-200 hover:bg-primary hover:text-primary-foreground active:translate-y-px"
         >
           <Link to="/documents/$doc" params={{ doc: letter.slug }}>
-            View Letter<ExternalLink aria-hidden="true" />
+            View Letter
+            <ExternalLink aria-hidden="true" />
           </Link>
         </Button>
       </article>
@@ -472,9 +563,16 @@ function TimelineList({ items }: { items: typeof profile.experience }) {
   return (
     <div className="space-y-4">
       {items.map((e, i) => (
-        <article key={e.role} className="timeline-entry panel flashcard sheen reveal p-5 pl-10 shadow-terminal sm:p-6 sm:pl-11" style={delay(i)}>
+        <article
+          key={e.role}
+          className="timeline-entry panel flashcard sheen reveal p-5 pl-10 shadow-terminal sm:p-6 sm:pl-11"
+          style={delay(i)}
+        >
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
-            <div className="min-w-0"><h3 className="font-mono text-base text-primary">{e.role}</h3><p className="mt-1 font-mono text-[11px] text-muted-foreground">{e.org}</p></div>
+            <div className="min-w-0">
+              <h3 className="font-mono text-base text-primary">{e.role}</h3>
+              <p className="mt-1 font-mono text-[11px] text-muted-foreground">{e.org}</p>
+            </div>
             <p className="font-mono text-[11px] text-accent sm:text-right">{e.period}</p>
           </div>
           <ul className="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
@@ -521,17 +619,22 @@ export function Testimonial() {
   );
 }
 
-function TestimonialCard({ testimonial: t, index }: { testimonial: (typeof profile.testimonial | typeof profile.peerTestimonial); index: number }) {
+function TestimonialCard({
+  testimonial: t,
+  index,
+}: {
+  testimonial: typeof profile.testimonial | typeof profile.peerTestimonial;
+  index: number;
+}) {
   // On mobile long quotes start clamped and expand on tap; desktop shows
   // everything (hover lift stays unchanged).
   const [expanded, setExpanded] = useState(false);
   return (
-    <blockquote
-      key={index}
-      className="panel flashcard sheen reveal p-5 shadow-terminal sm:p-6"
-    >
+    <blockquote key={index} className="panel flashcard sheen reveal p-5 shadow-terminal sm:p-6">
       <p className="font-mono text-xs text-primary">RECOMMENDATION / VERIFIED ATTRIBUTION</p>
-      <p className={`mt-5 text-base leading-8 text-foreground italic sm:text-lg ${expanded ? "" : "line-clamp-5 sm:line-clamp-none"}`}>
+      <p
+        className={`mt-5 text-base leading-8 text-foreground italic sm:text-lg ${expanded ? "" : "line-clamp-5 sm:line-clamp-none"}`}
+      >
         “{t.quote}”
       </p>
       <button
@@ -543,7 +646,9 @@ function TestimonialCard({ testimonial: t, index }: { testimonial: (typeof profi
         {expanded ? "▾ collapse" : "▸ tap to expand"}
       </button>
       <footer className="mt-2 border-t border-border pt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-        <span className="text-primary">{t.author}</span><br />{t.role}
+        <span className="text-primary">{t.author}</span>
+        <br />
+        {t.role}
         {"title" in t && <p className="mt-2">{t.title}</p>}
       </footer>
     </blockquote>
@@ -572,44 +677,55 @@ export function Contact() {
         <div className="panel reveal p-5 sm:p-6">
           <p className="mb-5 font-mono text-xs text-accent">SECURE CHANNELS</p>
           <ul className="space-y-1 font-mono text-xs sm:text-sm">
-          {[
-            { label: "email", href: `mailto:${profile.email}`, text: profile.email },
-            { label: "github", href: profile.links.github, text: "github.com/andyydz" },
-            {
-              label: "linkedin",
-              href: profile.links.linkedin,
-              text: "linkedin.com/in/andrew-vinston-d-souza",
-            },
-            { label: "tryhackme", href: profile.links.tryhackme, text: "tryhackme.com/p/andyydz57" },
-            { label: "reddit", href: profile.links.reddit, text: "reddit.com/user/RavenGhost6767" },
-          ].map(({ label, href, text }, i) => (
-            <li key={label} className="reveal grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-2 border-b border-border/50 py-2.5 last:border-0" style={delay(i)}>
-              <span className="text-muted-foreground">{label}</span>
-              <a
-                href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                onClick={href.startsWith("mailto") ? () => trackClick("email") : undefined}
-                className="min-w-0 break-all text-primary hover:underline"
+            {[
+              { label: "email", href: `mailto:${profile.email}`, text: profile.email },
+              { label: "github", href: profile.links.github, text: "github.com/andyydz" },
+              {
+                label: "linkedin",
+                href: profile.links.linkedin,
+                text: "linkedin.com/in/andrew-vinston-d-souza",
+              },
+              {
+                label: "tryhackme",
+                href: profile.links.tryhackme,
+                text: "tryhackme.com/p/andyydz57",
+              },
+              {
+                label: "reddit",
+                href: profile.links.reddit,
+                text: "reddit.com/user/RavenGhost6767",
+              },
+            ].map(({ label, href, text }, i) => (
+              <li
+                key={label}
+                className="reveal grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-2 border-b border-border/50 py-2.5 last:border-0"
+                style={delay(i)}
               >
-                {text}
-              </a>
-              {label === "email" && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  onClick={copyEmail}
-                  aria-label="Copy email address"
-                  title="Copy email address"
-                  className="no-print h-11 w-11 rounded-sm border-border bg-transparent text-muted-foreground transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-primary active:translate-y-px"
+                <span className="text-muted-foreground">{label}</span>
+                <a
+                  href={href}
+                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                  onClick={href.startsWith("mailto") ? () => trackClick("email") : undefined}
+                  className="min-w-0 break-all text-primary hover:underline"
                 >
-                  {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-                </Button>
-              )}
-            </li>
-
-          ))}
+                  {text}
+                </a>
+                {label === "email" && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={copyEmail}
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                    className="no-print h-11 w-11 rounded-sm border-border bg-transparent text-muted-foreground transition-colors duration-200 hover:border-border-strong hover:bg-secondary hover:text-primary active:translate-y-px"
+                  >
+                    {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                  </Button>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -649,10 +765,17 @@ export function SiteFooter() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={l.label === "linkedin" ? undefined : () => trackClick(`footer-${l.label}`)}
+                  onClick={
+                    l.label === "linkedin" ? undefined : () => trackClick(`footer-${l.label}`)
+                  }
                   className="nav-link inline-flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-primary"
                 >
-                  {l.label}{l.label === "github" ? <Github aria-hidden="true" className="h-3.5 w-3.5" /> : l.label === "linkedin" ? <Linkedin aria-hidden="true" className="h-3.5 w-3.5" /> : null}
+                  {l.label}
+                  {l.label === "github" ? (
+                    <Github aria-hidden="true" className="h-3.5 w-3.5" />
+                  ) : l.label === "linkedin" ? (
+                    <Linkedin aria-hidden="true" className="h-3.5 w-3.5" />
+                  ) : null}
                 </a>
               </li>
             ))}

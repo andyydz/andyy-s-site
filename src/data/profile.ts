@@ -29,12 +29,9 @@ export const profile = {
   // dates, test runs or current streak counts).
   logLines: [
     "[LOG] SENTINEL SOC Lab — documentation, FIM validation and detection engineering updates",
-    "[LOG] Python SOC Automation Engine — schema v1.2 and triage improvements",
-    "[LOG] SOC Portfolio — visual and interaction refinements",
-    "[LOG] TryHackMe — continued learning progress · 78-day highest streak",
-    "[LOG] Google Cybersecurity Professional Certificate — COMPLETED",
-    "[LOG] Cisco Network Defense — COMPLETED",
-    "[LOG] Continued SOC Level 1 learning and lab validation",
+    "[LOG] Python SOC Automation Engine — schema v1.2 and triage improvements · SOC Portfolio visual and interaction refinements",
+    "[LOG] TryHackMe learning progress · 78-day highest streak · continued SOC Level 1 learning and lab validation",
+    "[LOG] Google Cybersecurity Professional Certificate — COMPLETED · Cisco Network Defense — COMPLETED",
   ],
 
   notableRooms: [
@@ -226,7 +223,6 @@ export const profile = {
   ],
 
   projects: [
-
     {
       name: "Cybersecurity-Writeups",
       repo: "https://github.com/andyydz/Cybersecurity-Writeups",
@@ -244,9 +240,24 @@ export const profile = {
   ],
 
   certifications: [
-    { name: "Pre Security — Learning Path", issuer: "TryHackMe", date: "May 2026", slug: "pre-security" },
-    { name: "Cyber Security 101 — Learning Path", issuer: "TryHackMe", date: "Jul 2026", slug: "cyber-security-101" },
-    { name: "Network Defense — Course Completion", issuer: "Cisco Networking Academy", date: "Nov 2026", slug: "network-defense" },
+    {
+      name: "Pre Security — Learning Path",
+      issuer: "TryHackMe",
+      date: "May 2026",
+      slug: "pre-security",
+    },
+    {
+      name: "Cyber Security 101 — Learning Path",
+      issuer: "TryHackMe",
+      date: "Jul 2026",
+      slug: "cyber-security-101",
+    },
+    {
+      name: "Network Defense — Course Completion",
+      issuer: "Cisco Networking Academy",
+      date: "Nov 2026",
+      slug: "network-defense",
+    },
   ],
   // Status board shown under the credential cards. No invented badge URLs or credential IDs.
   credentialStatus: [

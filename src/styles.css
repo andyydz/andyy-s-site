@@ -34,8 +34,8 @@
   --color-glass: var(--glass);
   --shadow-terminal:
     inset 0 1px 0 color-mix(in oklab, var(--foreground) 7%, transparent),
-    inset 0 -24px 40px -32px oklch(0 0 0 / 55%),
-    0 18px 50px -30px oklch(0 0 0 / 80%);
+    inset 0 -24px 40px -32px var(--shadow-ink),
+    0 18px 50px -30px var(--shadow-ink);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -73,6 +73,7 @@
   /* restrained cyan — telemetry / network info */
   --info: oklch(0.76 0.09 205);
   --destructive: oklch(0.635 0.245 22);
+  --shadow-ink: oklch(0.08 0.01 174 / 80%);
   --border: oklch(0.739 0.058 155.2 / 20%);
   --border-strong: oklch(0.657 0.09 77.2 / 60%);
   --ring: oklch(0.657 0.09 77.2 / 75%);
@@ -134,7 +135,7 @@
   backdrop-filter: blur(10px) saturate(120%);
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, var(--foreground) 7%, transparent),
-    inset 0 -24px 40px -32px oklch(0 0 0 / 55%);
+    inset 0 -24px 40px -32px var(--shadow-ink);
 }
 
 @utility shadow-terminal {
@@ -182,6 +183,10 @@
   );
   transition: opacity 240ms ease-out;
 }
+.sheen > * {
+  position: relative;
+  z-index: 1;
+}
 @media (hover: hover) and (pointer: fine) {
   .flashcard.flashcard:hover {
     transform: translateY(-3px) scale(1.01);
@@ -208,21 +213,29 @@
 
 /* ---------- looping progress log ---------- */
 .log-viewport {
+  --log-window: 5.6rem;
   position: relative;
-  height: 5.6rem;
+  height: var(--log-window);
   overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 }
 .log-track {
-  animation: log-scroll var(--log-duration, 32s) linear infinite;
+  animation: log-scroll 48s linear infinite alternate;
 }
+.log-viewport.is-expanded {
+  height: auto;
+  max-height: 22rem;
+  overflow: auto;
+  mask-image: none;
+}
+.log-viewport.is-expanded .log-track { animation: none; }
 .log-viewport:hover .log-track,
 .log-viewport:focus-within .log-track {
   animation-play-state: paused;
 }
 @keyframes log-scroll {
   to {
-    transform: translateY(-50%);
+    transform: translateY(calc(-100% + var(--log-window)));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -371,10 +384,14 @@
   transform: translateZ(18px);
   background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--emerald) 38%, transparent), transparent 70%);
 }
+.soc-grid-fade {
+  opacity: 0.52;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 88%);
+}
 .soc-link { stroke: color-mix(in oklab, var(--color-info) 40%, transparent); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
 .soc-node { fill: var(--node); stroke: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent); stroke-width: 0.8; rx: 2; }
 .soc-float { animation: soc-float 6s ease-in-out infinite; transform-box: fill-box; }
-.soc-node-label { fill: color-mix(in oklab, var(--color-foreground) 88%, transparent); }
+.soc-node-label { fill: color-mix(in oklab, var(--color-foreground) 88%, transparent); letter-spacing: 0.04em; }
 .soc-label { fill: var(--color-muted-foreground); font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.08em; }
 .soc-label-strong { fill: var(--color-foreground); font-size: 10px; font-weight: 700; }
 .soc-core { fill: color-mix(in oklab, var(--emerald) 45%, var(--color-background)); stroke: var(--color-accent); stroke-width: 1.4; filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-primary) 45%, transparent)); }
@@ -389,6 +406,8 @@
 .soc-line[data-level="alert"] .soc-event-text { color: var(--color-alert); }
 .soc-line[data-level="info"] .soc-event-text { color: var(--color-info); }
 .soc-line[data-level="ok"] .soc-event-text { color: var(--color-primary); }
+.soc-line[data-active] .soc-event-text { color: var(--color-foreground); }
+.soc-line[data-active] > span:first-child { color: var(--color-accent) !important; }
 @keyframes soc-spin { to { transform: rotate(360deg); } }
 @keyframes soc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 @keyframes soc-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
