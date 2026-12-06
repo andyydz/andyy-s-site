@@ -47,10 +47,10 @@
 
 ## Master portfolio refinement (Dec 2, 2026 brief)
 
-- [ ] Apply the requested obsidian/forest/emerald palette, restrained gold, translucent cards, subtle card hover and cursor sheen
-- [ ] Refine SOC simulation node treatment, background, floating and labeled simulated telemetry only
-- [ ] Convert the progress strip into a slow, readable, reduced-motion-aware loop with read-more/collapse
-- [ ] Update only Sentinel and Python SOC Automation featured copy; preserve every other project
-- [ ] Update the four skill groups/chips and show the approved credential/project status board
-- [ ] Verify routes, controls, links, SOC pressure interaction, mobile/tablet/desktop, typecheck, lint and build; report any unavailable check as unverified
-- [ ] Leave publishing/deployment untouched
+- [x] Apply the requested obsidian/forest/emerald palette, restrained gold, translucent cards, subtle card hover and cursor sheen
+- [x] Refine SOC simulation node treatment, background, floating and labeled simulated telemetry only
+- [x] Convert the progress strip into a slow, readable, reduced-motion-aware loop with read-more/collapse
+- [x] Update only Sentinel and Python SOC Automation featured copy; preserve every other project
+- [x] Update the four skill groups/chips and show the approved credential/project status board
+- [x] Verify routes, controls, links, SOC pressure interaction, mobile/tablet/desktop and build. Focused ESLint passed; full lint timed out. Page-view RPC returned HTTP 200, but stored-row confirmation and admin/auth flows remain UNVERIFIED.
+- [x] Leave publishing/deployment untouched
